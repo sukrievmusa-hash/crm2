@@ -80,6 +80,6 @@ on conflict (id) do nothing;
 
 insert into public.potolki_estimators (name, districts)
 select * from (values
-  ('Ерлан', array['Бостандыкский','Алмалинский','Медеуский']),
-  ('Айгерим', array['Ауэзовский','Наурызбайский','Алатауский','Жетысуский','Турксибский'])) v
+  ('Сметчик 1', array['Бостандыкский','Алмалинский','Медеуский']),
+  ('Сметчик 2', array['Ауэзовский','Наурызбайский','Алатауский','Жетысуский','Турксибский'])) v
 where not exists (select 1 from public.potolki_estimators);

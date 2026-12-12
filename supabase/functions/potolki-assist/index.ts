@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
     const today = new Date(Date.now() + 5 * 3600_000).toISOString().slice(0, 10);
     const cat = (s?.catalog || []).map((c: any) => `${c.name}: ${c.price} ₸/${c.unit}`).join("; ");
     const have = { name: l.name, district: l.district, address: l.address, area_m2: l.area_m2, stage: l.stage, when_text: l.when_text, note: l.note };
-    const system = `Ты помощник менеджера компании «${s?.company || "NS Taraz"}» (натяжные потолки, ${s?.city || "Тараз"}). Менеджер зашёл в чат, который бот не смог правильно обработать. Прочитай переписку и сделай:
+    const system = `Ты помощник менеджера компании «${s?.company || "Ваша компания"}» (натяжные потолки, ${s?.city || "Тараз"}). Менеджер зашёл в чат, который бот не смог правильно обработать. Прочитай переписку и сделай:
 1) group: measure (клиент договорился о замере, замер впереди; нужна дата), remind (просит подождать/подумает/ушёл, нужна дата напоминания), info (просто интересуется).
 2) date: YYYY-MM-DD для measure/remind или null. Сегодня ${today} (Алматы), считай от неё.
 3) fields: только то, что клиент ЯВНО сообщил (не выдумывай): name, district, address, area_m2 (число), stage (стадия ремонта), when_text (когда монтаж), note (важное в 1 фразе). Остальное null.
